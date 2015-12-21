@@ -35,7 +35,7 @@ for (int i = 1900; i <= 2100; i++) {
 wheelCurvedPicker.setData(data);
 ```
 
-The code result above like below：
+shown like below：
 
 ![](https://github.com/AigeStudio/WheelPicker/blob/master/Previews/wiki/02.png)
 
@@ -47,7 +47,7 @@ Like most scroll widget, WheelPicker also need to set scroll/state listener thro
 void setOnWheelChangeListener(AbstractWheelPicker.OnWheelChangeListener listener);
 ```
 
-方法来设置监听器监听滚动状态以及数据的改变，该方法的入参类型如下：
+setOnWheelChangeListener method, the method's parameter is a interface in AbstractWheelPicker：
 
 ```java
 public interface OnWheelChangeListener {
@@ -61,6 +61,7 @@ public interface OnWheelChangeListener {
 
 **onWheelScrolling(float deltaX, float deltaY)**
 
+This method will be called when WheelPicker in non-motionless state. 
 该方法会在WheelPicker处于非静止状态时回调，其中参数deltaX和deltaY表示当前位置相对于初始位置的变化值，如果控件初次被构造显示，那么这两个值均会返回0，同时需要注意的是该值有正负之分，正值表明当前WheelPicker正向上/左滚动，负值表明当前WheelPicker正向下/右滚动。大部分情况下，你不会对该方法感兴趣。
 
 **onWheelSelected(int index, String data)**
@@ -109,7 +110,7 @@ curvedPicker.setWheelDecor(true, new AbstractWheelDecor() {
 });
 ```
 
-效果如下：
+shown like below：
 
 ![](https://github.com/AigeStudio/WheelPicker/blob/master/Previews/wiki/03.png)
 
@@ -133,7 +134,7 @@ curvedPicker.setWheelDecor(true, new AbstractWheelDecor() {
 });
 ```
 
-效果如下：
+shown like below：
 
 ![](https://github.com/AigeStudio/WheelPicker/blob/master/Previews/wiki/05.png)
 
