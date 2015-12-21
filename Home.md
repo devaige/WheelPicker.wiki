@@ -1,5 +1,7 @@
 ## 英文文档
 [How to compile](https://github.com/AigeStudio/WheelPicker/wiki/Compile)
+
+[How to use](https://github.com/AigeStudio/WheelPicker/wiki/Usage)
 ***
 
 ## CN DOC
