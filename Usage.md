@@ -39,9 +39,9 @@ shown like below：
 
 ![](https://github.com/AigeStudio/WheelPicker/blob/master/Previews/wiki/02.png)
 
-Also you can adjust WheelPicker's appearance througth series of method [IWheelPicker.java](https://github.com/AigeStudio/WheelPicker/blob/master/WheelPicker/src/main/java/com/aigestudio/wheelpicker/core/IWheelPicker.java) provide.
+Also you can adjust WheelPicker's appearance through series of method [IWheelPicker.java](https://github.com/AigeStudio/WheelPicker/blob/master/WheelPicker/src/main/java/com/aigestudio/wheelpicker/core/IWheelPicker.java) provide.
 
-Like most scroll widget, WheelPicker also need to set scroll/state listener througth
+Like most scroll widget, WheelPicker also need to set scroll/state listener through
 
 ```java
 void setOnWheelChangeListener(AbstractWheelPicker.OnWheelChangeListener listener);
@@ -61,18 +61,17 @@ public interface OnWheelChangeListener {
 
 **onWheelScrolling(float deltaX, float deltaY)**
 
-This method will be called when WheelPicker in non-motionless state. 
-该方法会在WheelPicker处于非静止状态时回调，其中参数deltaX和deltaY表示当前位置相对于初始位置的变化值，如果控件初次被构造显示，那么这两个值均会返回0，同时需要注意的是该值有正负之分，正值表明当前WheelPicker正向上/左滚动，负值表明当前WheelPicker正向下/右滚动。大部分情况下，你不会对该方法感兴趣。
+This method will be called when WheelPicker in non-motionless state. Parameter deltaX and deltaY represented change values which current position relative to initial position, both them will set to 0 if WheelPicker display first time. Also you must be noted that these two values has a positive or negative sign, positive represented WheelPicker is moving up/left and negative represented WheelPicker is moving down/right. In most cases you won't be interested in this method.
 
 **onWheelSelected(int index, String data)**
 
-如果你想获取WheelPicker滚动停止后显示在当前Item上的数据，那么该方法会是你获取该数据的唯一途径。当WheelPicker滚动停止后会回调该方法并将当前Item所处于列表的下标以及数据传给入参。
+If you want to obtain data in current item when WheelPicker stops scrolling, this method is the only way you can obtain the data.
 
 **onWheelScrollStateChanged(int state)**
 
-默认情况下WheelPicker会在三种不同的状态（滚动中、拖拽中、闲置中）之间不断切换，当你用手指拖动WheelPicker之后其会置于拖拽状态，松开后WheelPicker会矫正自己的位置以便数据显示正常，此时其会置于滚动状态，矫正完毕后WheelPicker又会回到闲置状态。
+By default WheelPicker will continuous switching between three state(scrolling, dragging, idle), when you drag WheelPicker the state will switch to dragging, when your finger leave the screen WheelPicker will correct its position and the state will switch to scrolling, when scroll stop the state will back to idle.
 
-如果你想在WheelPicker滚动后通过点击Button之类的控件获取滚动后的数据，一个比较好的实现方式是通过onWheelSelected配合onWheelScrollStateChanged方法来实现：
+For example if want to obtain data from WheelPicker when a button clicked, a better way is through onWheelSelected and onWheelScrollStateChanged:
 
 ```java
 wheelCurvedPicker.setOnWheelChangeListener(new AbstractWheelPicker.SimpleWheelChangeListener() {
@@ -92,13 +91,13 @@ wheelCurvedPicker.setOnWheelChangeListener(new AbstractWheelPicker.SimpleWheelCh
 });
 ```
 
-WheelPicker支持在当前Item项的区域上绘制装饰物，你可以通过
+WheelPicker support draw decoration on current item, you can set it through
 
 ```java
 void setWheelDecor(boolean ignorePadding, AbstractWheelDecor decor);
 ```
 
-方法来设置装饰物对象。比如你想要在当前的Item项区域上绘制一个填充的矩形：
+For example, we draw a rectangular region on current item:
 
 ```java
 WheelCrossPicker curvedPicker = (WheelCrossPicker) findViewById(R.id.main_wheel_curved);
@@ -114,11 +113,11 @@ shown like below：
 
 ![](https://github.com/AigeStudio/WheelPicker/blob/master/Previews/wiki/03.png)
 
-ignorePadding参数的作用和其意思一样，是否忽略掉内边距，如果我们给WheelPicker设置一个内边距并将该值设置为false，那么填充的颜色区域将不包含内边距所在的区域：
+Parameter ignorePadding means the decorate area whether does not contain padding. If we set ignorePadding to false, the decorate area will not contain padding:
 
 ![](https://github.com/AigeStudio/WheelPicker/blob/master/Previews/wiki/04.png)
 
-AbstractWheelDecor类是一个抽象类，其中有且仅有一个方法drawDecor(Canvas canvas, Rect rectLast, Rect rectNext, Paint paint)，该方法的头尾两个参数意义都很明确不再多说，中间的两个Rect参数，第一个rectLast表示的是左/上边距的区域大小，而第二个rectNext表示的则是右/下边距的区域大小。继续拿上面的例子来说，我们在左右边距的区域上绘制不同的颜色以作区分：
+AbstractWheelDecor is a abstract class, it has only one abstract method which called drawDecor(Canvas canvas, Rect rectLast, Rect rectNext, Paint paint), the parameter rectLast represented left/top padding area and rectNext represented right/bottom padding area. For example, we can draw diff color in left and right padding area:
 
 ```java
 WheelCrossPicker curvedPicker = (WheelCrossPicker) findViewById(R.id.main_wheel_curved);
@@ -138,4 +137,4 @@ shown like below：
 
 ![](https://github.com/AigeStudio/WheelPicker/blob/master/Previews/wiki/05.png)
 
-关于WheelPicker更多的用法可以参考[widget](https://github.com/AigeStudio/WheelPicker/tree/master/WheelPicker/src/main/java/com/aigestudio/wheelpicker/widget)包下WheelPicker提供的各类控件的实现方式，这里不在多说。
+More advanced usage please refer to default widget implement in package [widget](https://github.com/AigeStudio/WheelPicker/tree/master/WheelPicker/src/main/java/com/aigestudio/wheelpicker/widget)
