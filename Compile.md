@@ -1,12 +1,12 @@
 ## Choice A:Compile from maven center
 ```gradle
-compile "cn.aigestudio.wheelpicker:WheelPicker:1.0.1"
+compile "cn.aigestudio.wheelpicker:WheelPicker:1.0.2"
 ```
 
 ***
 
 ## Choice B:Imoprt .aar
-Download aar from：[WheelPicker-1.0.1.aar](https://bintray.com/artifact/download/aigestudio/maven/cn/aigestudio/wheelpicker/WheelPicker/1.0.1/WheelPicker-1.0.1.aar)
+Download aar from：[WheelPicker-1.0.2.aar](https://bintray.com/artifact/download/aigestudio/maven/cn/aigestudio/wheelpicker/WheelPicker/1.0.2/WheelPicker-1.0.2.aar)
 
 ***
 
