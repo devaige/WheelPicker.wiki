@@ -1,121 +1,154 @@
-**Notice:We will not provide technical support for WheelPicker Beta, the document only use for WheelPicker 1.1.0, please upgrade to 1.1.0 as soon as possible**
+**Notice: This document applies to WheelPicker v1.2.0+. Please migrate to the latest version for Jetpack Compose support and Kotlin optimizations.**
 
-# Methods Overview
-* int getVisibleItemCount();
-* void setVisibleItemCount(int count);
-* boolean isCyclic();
-* void setCyclic(boolean isCyclic);
-* void setOnItemSelectedListener(WheelPicker.OnItemSelectedListener listener);
-* int getSelectedItemPosition();
-* void setSelectedItemPosition(int position);
-* int getCurrentItemPosition();
-* List getData();
-* void setData(List data);
-* void setSameWidth(boolean hasSameSize);
-* boolean hasSameWidth();
-* void setOnWheelChangeListener(WheelPicker.OnWheelChangeListener listener);
-* String getMaximumWidthText();
-* void setMaximumWidthText(String text);
-* int getMaximumWidthTextPosition();
-* void setMaximumWidthTextPosition(int position);
-* int getSelectedItemTextColor();
-* void setSelectedItemTextColor(int color);
-* int getItemTextColor();
-* void setItemTextColor(int color);
-* int getItemTextSize();
-* void setItemTextSize(int size);
-* int getItemSpace();
-* void setItemSpace(int space);
-* void setIndicator(boolean hasIndicator);
-* boolean hasIndicator();
-* int getIndicatorSize();
-* void setIndicatorSize(int size);
-* int getIndicatorColor();
-* void setIndicatorColor(int color);
-* void setCurtain(boolean hasCurtain);
-* boolean hasCurtain();
-* int getCurtainColor();
-* void setCurtainColor(int color);
-* void setAtmospheric(boolean hasAtmospheric);
-* boolean hasAtmospheric();
-* boolean isCurved();
-* void setCurved(boolean isCurved);
-* int getItemAlign();
-* void setItemAlign(int align);
-* Typeface getTypeface();
-* void setTypeface(Typeface tf);
+# Integration
+WheelPicker is now published on Maven Central with a new Group ID.
 
-**All details of method above you can found in [IWheelPicker](https://github.com/AigeStudio/WheelPicker/blob/master/WheelPicker/src/main/java/com/aigestudio/wheelpicker/IWheelPicker.java)**
+### Gradle (Kotlin DSL)
+```kotlin
+implementation("dev.aige.pub:WheelPicker:1.2.0")
+```
 
-# XML Attributes Overview
-* wheel_data
-* wheel_selected_item_position
-* wheel_item_text_size
-* wheel_item_text_color
-* wheel_selected_item_text_color
-* wheel_same_width
-* wheel_maximum_width_text
-* wheel_maximum_width_text_position
-* wheel_visible_item_count
-* wheel_item_space
-* wheel_cyclic
-* wheel_indicator
-* wheel_indicator_color
-* wheel_indicator_size
-* wheel_curtain
-* wheel_curtain_color
-* wheel_atmospheric
-* wheel_curved
-* wheel_item_align
+### Gradle (Groovy)
+```groovy
+implementation 'dev.aige.pub:WheelPicker:1.2.0'
+```
 
-# Integrated into the project
-Like most widget of Android system, once you integrated WheelPicker into your project, you can use it like common widget:
+### Maven
+```xml
+<dependency>
+  <groupId>dev.aige.pub</groupId>
+  <artifactId>WheelPicker</artifactId>
+  <version>1.2.0</version>
+  <type>pom</type>
+</dependency>
+```
 
-* Used in XML
+---
+
+# Jetpack Compose Support (New in v1.2.0)
+WheelPicker now provides native support for Jetpack Compose.
+
+```kotlin
+import com.aigestudio.wheelpicker.compose.WheelPicker
+
+@Composable
+fun WheelPickerExample() {
+    // 1. Prepare data
+    val data = (1..100).map { "Item $it" }
+
+    // 2. Use the Composable
+    WheelPicker(
+        data = data,
+        modifier = Modifier.size(100.dp, 200.dp),
+        selectedItemPosition = 5,
+        visibleItemCount = 7,
+        itemTextSize = 18.sp,
+        itemTextColor = Color.Gray,
+        selectedItemTextColor = Color.Black,
+        onItemSelected = { index, item ->
+            println("Selected: $item at index $index")
+        }
+    )
+}
+```
+
+---
+
+# Classic View System (XML & Java/Kotlin)
+
+## XML Attributes Overview
+* `wheel_data`: Reference to a string array resource.
+* `wheel_selected_item_position`: Index of the initially selected item.
+* `wheel_item_text_size`: Size of the item text.
+* `wheel_item_text_color`: Color of unselected items.
+* `wheel_selected_item_text_color`: Color of the selected item.
+* `wheel_same_width`: Whether all items should have the same width.
+* `wheel_maximum_width_text`: Text used to calculate the maximum width.
+* `wheel_visible_item_count`: Number of visible items (must be odd).
+* `wheel_item_space`: Vertical space between items.
+* `wheel_cyclic`: Whether the data repeats cyclically.
+* `wheel_indicator`: Show/hide the selection indicator.
+* `wheel_indicator_color`: Color of the indicator.
+* `wheel_indicator_size`: Thickness of the indicator lines.
+* `wheel_curtain`: Show/hide the central curtain/highlight.
+* `wheel_curtain_color`: Color of the curtain.
+* `wheel_atmospheric`: Enable atmospheric effect (transparency fade).
+* `wheel_curved`: Enable 3D curved effect.
+* `wheel_item_align`: Alignment of items (center, left, right).
+
+## Basic Usage
+
+### 1. In XML Layout
 ```xml
 <com.aigestudio.wheelpicker.WheelPicker
+    android:id="@+id/wheelPicker"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    app:wheel_visible_item_count="7"
+    app:wheel_curved="true" />
+```
+
+### 2. In Kotlin/Java
+
+**Kotlin:**
+```kotlin
+val wheelPicker = findViewById<WheelPicker>(R.id.wheelPicker)
+wheelPicker.data = listOf("A", "B", "C", "D")
+wheelPicker.setOnItemSelectedListener { picker, data, position ->
+    println("Selected: $data")
+}
+```
+
+**Java:**
+```java
+WheelPicker wheelPicker = findViewById(R.id.wheelPicker);
+List<String> data = new ArrayList<>();
+data.add("A");
+data.add("B");
+wheelPicker.setData(data);
+wheelPicker.setOnItemSelectedListener(new WheelPicker.OnItemSelectedListener() {
+    @Override
+    public void onItemSelected(WheelPicker picker, Object data, int position) {
+        System.out.println("Selected: " + data);
+    }
+});
+```
+
+## Methods Overview
+For v1.2.0, getters and setters have been converted to Kotlin Properties where possible, but Java getters/setters remain fully supported.
+
+* `data` / `setData(List)`
+* `selectedItemPosition` / `setSelectedItemPosition(int)`
+* `visibleItemCount` / `setVisibleItemCount(int)`
+* `isCyclic` / `setCyclic(boolean)`
+* `indicator` / `setIndicator(boolean)`
+* `curtain` / `setCurtain(boolean)`
+* `atmospheric` / `setAtmospheric(boolean)`
+* `curved` / `setCurved(boolean)`
+* `itemAlign` / `setItemAlign(int)`
+* `typeface` / `setTypeface(Typeface)`
+* ...and more.
+
+**See [IWheelPicker.kt](https://github.com/AigeStudio/WheelPicker/blob/master/WheelPicker/src/main/java/com/aigestudio/wheelpicker/IWheelPicker.kt) for the full API documentation.**
+
+## Obtaining Selection
+You have two ways to get the selected item:
+
+1.  **Listener (Recommended):** Use `setOnItemSelectedListener`. It triggers only when the scroll stops.
+2.  **Direct Access:** Use `getCurrentItemPosition()` or `getData()`. Note: Calling this while scrolling returns the *last stable* position.
+
+---
+
+# Widgets
+WheelPicker includes ready-to-use widgets for common scenarios:
+* `WheelDatePicker` (Date selection)
+* `WheelYearPicker`
+* `WheelMonthPicker`
+* `WheelDayPicker`
+* `WheelAreaPicker` (Chinese administrative regions)
+
+```xml
+<com.aigestudio.wheelpicker.widgets.WheelDatePicker
     android:layout_width="wrap_content"
     android:layout_height="wrap_content" />
 ```
-
-* Used in Java code
-```java
-FrameLayout flContainer = (FrameLayout) findViewById(R.id.container);
-WheelPicker wheelPicker = new WheelPicker(this);
-FrameLayout.LayoutParams flParams = new FrameLayout.LayoutParams
-        (ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-flParams.gravity = Gravity.CENTER;
-flContainer.addView(wheelPicker, flParams);
-```
-
-WheelPicker will display a default data source by default:
-
-![](https://github.com/AigeStudio/WheelPicker/blob/master/Previews/wiki/01.png)
-
-If you want to set your own data source you just need invoke
-```java
-void setData(List data);
-```
-and pass in a List, WheelPicker not limit type of data in List, but it will always cast data's type to String
-```java
-List<Integer> data = new ArrayList<>();
-for (int i = 1000; i < 3000; i++)
-    data.add(i);
-wheelPicker.setData(data);
-```
-Effect shown below:
-
-![](https://github.com/AigeStudio/WheelPicker/blob/master/Previews/wiki/02.png)
-
-The effect shown above maybe do not meet your design requirements, we offer a series of method to adjust WheelPicker's appearance, these methods is defined in [IWheelPicker](https://github.com/AigeStudio/WheelPicker/blob/master/WheelPicker/src/main/java/com/aigestudio/wheelpicker/IWheelPicker.java), you can find any details in that.
-
-WheelPicker offer two ways to get data current item selected, the first is use getCurrentItemPosition, but it has certain limits, you must get the data when WheelPicker at rest, if you call this method when WheelPicker scrolling, you will get the data WheelPicker at rest last time; the second way is get data by listener, WheelPicker offer a OnItemSelectedListener to listen state when item selected, you can call setOnItemSelectedListener of WheelPicker set the listener for it, the method onItemSelected in OnItemSelectedListener will be called when WheelPicker stop:
-```Java
-public interface OnItemSelectedListener {
-    void onItemSelected(WheelPicker picker, Object data, int position);
-}
-```
-onItemSelected will pass WheelPicker object, data of current item selected, and data's position in data source
-
-# Widget
-You can implement variety of Pickers through extends or combine multi WheelPicker, we will update more Pickers base on WheelPicker in the future and welcome you to join us development.
